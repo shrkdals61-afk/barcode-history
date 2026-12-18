@@ -5,6 +5,6 @@
  * service_role 키는 절대 여기에 넣지 마세요.
  */
 window.BARCODE_APP_CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"
+  SUPABASE_URL: "https://npnyjsqwipddljjfalhj.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_ye0wnmooeE8IR5CWFDZ0UA_Li5cdqyN"
 };
