@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>바코드 이력 관리</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LOCAL-FIRST WORK TOOL</p>
+        <h1>바코드 이력 관리</h1>
+        <p class="subtitle">스캔할 때마다 바코드와 시간이 자동으로 기록됩니다.</p>
+      </div>
+      <span id="connectionBadge" class="badge badge-muted">설정 확인 중</span>
+    </header>
+
+    <section class="panel scan-panel">
+      <div class="section-heading">
+        <div>
+          <h2>바코드 스캔</h2>
+          <p>카메라 또는 바코드 리더기를 사용하세요.</p>
+        </div>
+      </div>
+
+      <div class="scan-tabs" role="tablist" aria-label="스캔 방식">
+        <button class="tab active" id="cameraTab" type="button">카메라 스캔</button>
+        <button class="tab" id="readerTab" type="button">리더기 입력</button>
+      </div>
+
+      <div id="cameraPane" class="scan-pane">
+        <div id="reader" class="camera-reader"></div>
+        <div class="button-row">
+          <button id="startCameraBtn" class="button button-primary" type="button">카메라 시작</button>
+          <button id="stopCameraBtn" class="button button-secondary" type="button" disabled>카메라 중지</button>
+        </div>
+        <p class="hint">카메라 사용은 HTTPS 환경에서 허용됩니다. GitHub Pages 주소를 사용하세요.</p>
+      </div>
+
+      <div id="readerPane" class="scan-pane hidden">
+        <label for="barcodeInput">바코드 번호</label>
+        <div class="input-row">
+          <input id="barcodeInput" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="리더기로 스캔하거나 번호를 입력하세요">
+          <button id="saveBarcodeBtn" class="button button-primary" type="button">기록</button>
+        </div>
+        <p class="hint">대부분의 USB·블루투스 리더기는 키보드처럼 번호를 입력한 뒤 Enter를 전송합니다.</p>
+      </div>
+
+      <div id="statusMessage" class="status-message" role="status" aria-live="polite">Supabase 설정 후 스캔을 시작할 수 있습니다.</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-label">전체 스캔 건수</span>
+        <strong id="totalCount">-</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">오늘 스캔 건수</span>
+        <strong id="todayCount">-</strong>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading history-heading">
+        <div>
+          <h2>스캔 이력</h2>
+          <p>최근 기록부터 표시합니다.</p>
+        </div>
+        <button id="refreshBtn" class="button button-secondary button-small" type="button">새로고침</button>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="바코드 번호 검색" aria-label="바코드 번호 검색">
+        <button id="csvBtn" class="button button-outline button-small" type="button">CSV 다운로드</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>번호</th><th>스캔 일시</th></tr></thead>
+          <tbody id="historyBody">
+            <tr><td colspan="2" class="empty-cell">데이터를 불러오는 중입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="historyNote" class="hint">최신 500건을 표시합니다.</p>
+    </section>
+
+    <footer>Barcode History · GitHub Pages + Supabase</footer>
+  </main>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
